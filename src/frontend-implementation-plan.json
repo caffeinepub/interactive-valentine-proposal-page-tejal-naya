@@ -1,0 +1,122 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Interactive Valentine Proposal Page (Tejal & Naya) — Frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a responsive single-page Valentine proposal view addressed to Tejal with prominent Yes/No buttons and romantic English copy.",
+      "acceptanceCriteria": [
+        "On first load, the page clearly presents a Valentine proposal addressed to Tejal in English.",
+        "Two visible buttons are present: “Yes” and “No”.",
+        "Layout is responsive for mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page React UI containing the proposal copy for Tejal and two prominent actions (“Yes” and “No”), with responsive layout and semantic structure. Use the shadcn-ui component(s) (e.g., Button) to provide consistent accessible button styling—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the newly created App component and retains existing providers while presenting the proposal UI on first load."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add playful, repeatable, accessible “No” interactions (cycling funny messages and light UI reactions) without blocking the ability to click “Yes”.",
+      "acceptanceCriteria": [
+        "Clicking “No” triggers an immediate funny response (e.g., a changing message and/or playful button behavior).",
+        "The “No” interaction can be triggered repeatedly and remains stable (no UI glitches, no infinite loading).",
+        "The user can still click “Yes” at any time even after clicking “No”."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Implement the “No” behavior: cycle through a list of humorous English messages and apply playful UI reactions (e.g., subtle motion, swapping labels, light wobble) while preserving accessibility (e.g., aria-live for message updates) and ensuring “Yes” remains actionable at all times. Use shadcn-ui component(s) where appropriate for consistent interactions—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/valentine/noMessages.ts",
+          "operation": "create",
+          "description": "Add a small exported list of humorous, romantic-leaning English messages used by the “No” interaction to keep App.tsx clean and behavior stable across repeated clicks."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "On “Yes”, transition to a success view that displays a local cute GIF and the exact message line.",
+      "acceptanceCriteria": [
+        "Clicking “Yes” replaces (or clearly transitions from) the proposal view to a success view.",
+        "The success view displays a cute GIF loaded from a local static asset.",
+        "The success view includes the exact line: “I love you Tejal - yours Naya” (matching capitalization and punctuation)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a success state/view that replaces (or clearly transitions from) the proposal UI after clicking “Yes”, renders the local GIF from frontend/public/assets/generated/valentine-cute.dim_480x480.gif, and displays the exact line: “I love you Tejal - yours Naya”. Keep styling consistent with the Valentine theme and ensure the view is responsive."
+        },
+        {
+          "path": "frontend/public/assets/generated/valentine-cute.dim_480x480.gif",
+          "operation": "create",
+          "description": "Add the required generated GIF asset file to be referenced directly from the frontend as a static file (no backend involvement)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a consistent Valentine-themed visual style across proposal, “No” reactions, and success view, avoiding blue/purple as primary colors.",
+      "acceptanceCriteria": [
+        "The UI uses a consistent Valentine theme (e.g., warm reds/pinks/creams, heart motifs, romantic typography choices) across all states.",
+        "Primary colors are not blue/purple.",
+        "All interactive states (default, after “No”, after “Yes”) remain visually consistent with the theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global Tailwind entry styles and theme CSS variables (used by the template’s Tailwind/shadcn-ui setup) using warm reds/pinks/creams as primary/secondary colors; ensure no blue/purple are primary. Include base typography defaults suitable for a Valentine theme and maintain consistent styling across all UI states."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme as needed to support Valentine styling (e.g., optional warm gradient/background utilities and/or font family tokens), ensuring palette usage remains warm (reds/pinks/creams) and consistent with the CSS variables."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply the Valentine-themed layout styling consistently across proposal, “No” reactions, and success view, including use of the warm background image and coherent spacing/typography. Use shadcn-ui component(s) for consistent component styling where relevant—Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Store required generated images under the specified public assets folder and render them directly from static frontend paths.",
+      "acceptanceCriteria": [
+        "Generated assets are stored under frontend/public/assets/generated.",
+        "The app renders the generated assets directly via frontend static file paths.",
+        "No backend code is added for image serving."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/valentine-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the required generated background image asset under the public generated assets folder for direct frontend rendering."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render the generated assets directly from static paths by wiring the background image frontend/public/assets/generated/valentine-bg.dim_1920x1080.png into the page styling and ensuring the GIF usage remains a static reference (no backend image serving)."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Reference the generated background image frontend/public/assets/generated/valentine-bg.dim_1920x1080.png in global styles (e.g., as the page background treatment) to ensure it is loaded as a static frontend asset."
+        }
+      ]
+    }
+  ]
+}

@@ -1,2 +1,3 @@
-# interactive-valentine-proposal-page-tejal-naya
-Exported from Caffeine project: Interactive Valentine Proposal Page (Tejal &amp; Naya)
+## Interactive Valentine Proposal Page (Tejal &amp; Naya)
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

@@ -1,0 +1,52 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T01:33:50.619Z",
+  "summary": "Frontend implements a Valentine-themed single-page proposal UI with stateful Yes/No interactions, themed styling, and references to required generated assets, but the diff does not show the generated images being added and the required success text is not displayed as the exact single line. The diff also introduces Internet Identity/auth-related hooks that were not requested and conflict with the stated non-goals.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "When the user clicks “Yes”, transition to a success view that shows a cute GIF and displays the exact text: “I love you Tejal - yours Naya”.",
+      "reason": "The success view shows the message split across two elements (\"I love you Tejal\" and \"- yours Naya\"), rather than displaying the exact required line as written.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Add the required generated images to frontend static assets under frontend/public/assets/generated and render them directly from the frontend.",
+      "reason": "The UI references the generated asset paths, but the diff does not include any added files under frontend/public/assets/generated, so asset inclusion cannot be verified.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication provider and identity-aware actor creation (auth hooks and react-query integration).",
+      "reason": "The BuildRequest explicitly lists user accounts/authentication flows as non-goals, yet the diff adds Internet Identity login/context and actor creation tied to authentication.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/valentine/noMessages.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

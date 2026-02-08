@@ -1,0 +1,100 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-interactive-valentine-proposal-ui-that-asks-tejal-to-be-naya-s-valentine-with-prominent-yes-and-no-buttons-and-romantic-copy",
+      "featureTitle": "Create a single-page interactive Valentine proposal UI that asks Tejal to be Naya’s Valentine, with prominent “Yes” and “No” buttons and romantic copy.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-funny-playful-behavior-when-the-user-clicks-no-such-as-cycling-humorous-messages-and-playful-ui-reactions-that-encourage-trying-again-without-blocking-the-app-or-breaking-accessibility",
+      "featureTitle": "Implement funny/playful behavior when the user clicks “No”, such as cycling humorous messages and playful UI reactions that encourage trying again, without blocking the app or breaking accessibility.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/valentine/noMessages.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-when-the-user-clicks-yes-transition-to-a-success-view-that-shows-a-cute-gif-and-displays-the-exact-text-i-love-you-tejal-yours-naya",
+      "featureTitle": "When the user clicks “Yes”, transition to a success view that shows a cute GIF and displays the exact text: “I love you Tejal - yours Naya”.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-valentine-themed-visual-style-colors-typography-spacing-and-components-consistently-across-the-page-avoid-blue-purple-as-primary-colors",
+      "featureTitle": "Apply a coherent Valentine-themed visual style (colors, typography, spacing, and components) consistently across the page (avoid blue/purple as primary colors).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-required-generated-images-to-frontend-static-assets-and-render-them-directly-from-the-frontend-do-not-serve-generated-images-through-the-backend",
+      "featureTitle": "Add the required generated images to frontend static assets and render them directly from the frontend (do not serve generated images through the backend).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "frontend/src/App.tsx": "Main Valentine's proposal component with Yes/No interaction, playful \"No\" responses with cycling messages and wobble animation, and success view displaying the cute GIF with \"I love you Tejal - yours Naya\" message.",
+  "frontend/src/valentine/noMessages.ts": "Array of 15 humorous, romantic messages that cycle when the user clicks \"No\" to encourage them to reconsider.",
+  "frontend/src/index.css": "Global styles with Valentine-themed OKLCH color system using warm rose/pink/red tones for both light and dark modes, custom fonts (Georgia for headings, Inter for body), and wiggle animation keyframes.",
+  "frontend/tailwind.config.js": "Extended Tailwind configuration with Valentine color palette, custom font families (serif for romantic headings), increased border radius, and wiggle animation support.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file as no backend queries are needed for this purely frontend interactive application."
+}

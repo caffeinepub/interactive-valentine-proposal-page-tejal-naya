@@ -1,0 +1,118 @@
+{
+  "kind": "build_request",
+  "title": "Interactive Valentine Proposal Page (Tejal & Naya)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page interactive Valentine proposal UI that asks Tejal to be Naya’s Valentine, with prominent “Yes” and “No” buttons and romantic copy.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "generate a perfect valentine proporsal for my girl Tejal"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On first load, the page clearly presents a Valentine proposal addressed to Tejal in English.",
+        "Two visible buttons are present: “Yes” and “No”.",
+        "Layout is responsive for mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement funny/playful behavior when the user clicks “No”, such as cycling humorous messages and playful UI reactions that encourage trying again, without blocking the app or breaking accessibility.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "also play funny when she click no"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking “No” triggers an immediate funny response (e.g., a changing message and/or playful button behavior).",
+        "The “No” interaction can be triggered repeatedly and remains stable (no UI glitches, no infinite loading).",
+        "The user can still click “Yes” at any time even after clicking “No”."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "When the user clicks “Yes”, transition to a success view that shows a cute GIF and displays the exact text: “I love you Tejal - yours Naya”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "after yes show a cute gif and write I love you Tejal - yours Naya"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking “Yes” replaces (or clearly transitions from) the proposal view to a success view.",
+        "The success view displays a cute GIF loaded from a local static asset.",
+        "The success view includes the exact line: “I love you Tejal - yours Naya” (matching capitalization and punctuation)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a coherent Valentine-themed visual style (colors, typography, spacing, and components) consistently across the page (avoid blue/purple as primary colors).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UI uses a consistent Valentine theme (e.g., warm reds/pinks/creams, heart motifs, romantic typography choices) across all states.",
+        "Primary colors are not blue/purple.",
+        "All interactive states (default, after “No”, after “Yes”) remain visually consistent with the theme."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add the required generated images to frontend static assets and render them directly from the frontend (do not serve generated images through the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated assets are stored under frontend/public/assets/generated.",
+        "The app renders the generated assets directly via frontend static file paths.",
+        "No backend code is added for image serving."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for any user-facing text.",
+    "Do not edit files under frontend/src/components/ui or other immutable paths; compose them instead if needed.",
+    "Backend must remain a single Motoko actor; do not introduce additional backend services."
+  ],
+  "nonGoals": [
+    "User accounts or authentication flows.",
+    "Sending messages, emails, or notifications.",
+    "Third-party integrations (social APIs, external hosting/deployment configuration beyond the template)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Cute romantic animated GIF featuring simple hearts and a cheerful character (valentine-cute.dim_480x480.gif)",
+      "Soft heart-pattern background illustration with warm reds/pinks/cream (valentine-bg.dim_1920x1080.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
